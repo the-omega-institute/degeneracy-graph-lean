@@ -1,0 +1,4 @@
+import DegeneracyGraph
+
+#print axioms D5.S3.Quantum.Algebra.DegeneracyGraphDeterminant.sourceSquare_det_factorization
+#print axioms D5.S3.Quantum.Algebra.DegeneracyGraphDeterminant.source_monomial_basis_and_expansions
