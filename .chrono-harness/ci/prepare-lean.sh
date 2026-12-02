@@ -7,8 +7,10 @@ case "$pin" in
     leanprover/lean4:v*) version=${pin#leanprover/lean4:v} ;;
     *) printf "Unsupported Lean pin: %s\n" "$pin" >&2; exit 1 ;;
 esac
-mise install "lean@$version"
-mise exec "lean@$version" -- lake exe cache get \
+# The workflow-pinned mise does not register the lean shorthand.
+tool="github:leanprover/lean4@$version"
+mise install "$tool"
+mise exec "$tool" -- lake exe cache get \
     Mathlib.Algebra.Polynomial.BigOperators \
     Mathlib.Data.Complex.Basic \
     Mathlib.Data.Fintype.Pi \
@@ -18,4 +20,5 @@ mise exec "lean@$version" -- lake exe cache get \
     Mathlib.LinearAlgebra.Matrix.ToLinearEquiv \
     Mathlib.LinearAlgebra.Vandermonde \
     Mathlib.RingTheory.Idempotents
-printf "%s/bin\n" "$(mise where "lean@$version")" >> "${GITHUB_PATH:?}"
+tool_dir=$(mise where "$tool")
+printf "%s/bin\n" "$tool_dir" >> "${GITHUB_PATH:?}"
